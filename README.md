@@ -9,6 +9,9 @@
 ```text
 guishi-novel/
 ├── README.md                          # 本手册（总控SOP）
+├── publish_info.md                    # 番茄小说建书与发布资料包（书名/标签/简介/封面说明）
+├── assets/                            # 封面与视觉素材
+│   └── cover.jpg                      # 896×1200（3:4）番茄竖版高清封面
 ├── 01_bible/                          # 【不可变/低频变更层】全书底盘与总轨道
 │   ├── quality_constitution.md        # 大精品防幻觉与逻辑工程宪章（9大复盘 + 8条一票否决铁律）
 │   ├── series_master_plan.md          # 全书总控蓝图（核心真相/世界观0-100%披露/6卷规划/大结局）
@@ -47,27 +50,27 @@ guishi-novel/
 
 每写一章（2,200~2,600 字），严格按以下 4 步执行，**每一步均可在全新窗口中运行，彻底免疫上下文压缩失真**：
 
-### Step 1：导演定拍 & 史料校验（用 `prompts/02_beat_architect.md`）
-* 输入：`vol01_master_truth.md` + `vol01_state.yaml` + 上章摘要 + 你的本章思路。
-* 输出：生成 `outlines/chXXX_beat.md`（拆解为 3~5 场戏，标明**本场史料硬细节、各角色信息差边界、潜台词博弈、章末钩子**）。
-* **人工把关**：确认爽点、节奏与逻辑无硬伤再进下一步。
+### Step 1：导演定拍 & 防幻觉三账本校验（用 `prompts/02_beat_architect.md`）
+* 输入：`series_master_plan.md` + `vol01_arc_plan.md` + `vol01_master_truth.md` + `vol01_state.yaml` + 上章摘要 + 本章思路。
+* 输出：生成 `outlines/chXXX_beat.md`（必须填齐**活史人物与社会关系网、物理/物件状态账本、角色视野隔离账本、推理实证链、冲突合法性自检**及 3~5 场分镜细纲）。
+* **人工把关**：确认轨道对齐、无上帝视角泄密与逻辑硬伤再进下一步。
 
 ### Step 2：无状态装配 & 正文起草（用 `scripts/build_context.py` + `prompts/01_writer_system.md`）
 * 运行命令生成精准上下文包：
   ```bash
   python3 scripts/build_context.py --vol vol01_renyin --ch 1
   ```
-* 脚本会自动将**世界铁律 + 活跃人物档案 + 当前动态状态YAML + 伏笔账本 + 滚动摘要 + 上一章正文（如有） + 本章细纲**打包输出为 `build/ch001_context.md`。
-* 将 `prompts/01_writer_system.md` 作为 System Instruction，将 `ch001_context.md` 发给 Gemini 生成初稿，保存至 `drafts/ch001.md`。
+* 脚本会自动将**世界铁律 + 典故遗物 + 伏笔账本 + 活跃人物档案 + 动态状态YAML + 滚动摘要 + 上一章正文（如有） + 本章细纲**打包输出为 `build/vol01_renyin_ch001_context.md`。
+* 将 `prompts/01_writer_system.md` 作为 System Instruction，将上下文包发给 Gemini 生成初稿，保存至 `drafts/ch001.md`。
 
-### Step 3：自动化脚本质检 + 毒舌主编审稿（用 `scripts/lint_chapter.py` + `prompts/03_editor_qa.md`）
+### Step 3：自动化脚本质检 + 7 项一票否决审稿（用 `scripts/lint_chapter.py` + `prompts/03_editor_qa.md`）
 * 先跑自动化扫描：
   ```bash
   python3 scripts/lint_chapter.py 03_volumes/vol01_renyin/drafts/ch001.md
   ```
-  自动揪出：**AI 高频套话黑名单、超长手机段落、对话占比失衡、标点与字数异常**。
-* 再把正文 + `vol01_state.yaml` 丢给 `prompts/03_editor_qa.md`，专项审查：**是否出现全知视角泄密（信息差穿帮）、配角是否降智、史料是否穿越、章末钩子够不够狠**。
-* **人工精修定稿**（注入灵魂、润色极具网感的对话与情绪张力）。
+  自动揪出：**AI 高频套话、超长手机段落、生硬破折号插注、破折号过载、出戏游戏攻略术语、结尾升华套话与字数/对话占比异常**。
+* 再把正文 + `vol01_state.yaml` + 细纲丢给 `prompts/03_editor_qa.md`，执行 **7 项一票否决硬校验矩阵（G1~G7）**，任意一项 `FAIL` 直接返工。
+* **人工精修定稿**。
 
 ### Step 4：状态机归档（用 `prompts/04_archivist.md`）
 * 将定稿正文丢给档案管理员 Prompt，产出三段结构化更新：
