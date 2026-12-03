@@ -9,7 +9,9 @@
 ```text
 guishi-novel/
 ├── README.md                          # 本手册（总控SOP）
-├── 01_bible/                          # 【不可变/低频变更层】全书底盘
+├── 01_bible/                          # 【不可变/低频变更层】全书底盘与总轨道
+│   ├── series_master_plan.md          # 全书总控蓝图（核心真相/世界观0-100%披露/6卷规划/大结局）
+│   ├── novel_bible.md                 # 全书核心设定圣经与受众铁律
 │   ├── world_rules.md                 # 世界观铁律与规则三重本质（精简注入版）
 │   ├── relics_registry.md             # 【典故遗物】全书登记册（效果/代价/归属）
 │   └── foreshadowing_ledger.md        # 全书伏笔账本（编号/埋点/预期回收/状态）
@@ -22,6 +24,7 @@ guishi-novel/
 ├── 03_volumes/                        # 【分卷与章节生产层】
 │   └── vol01_renyin/
 │       ├── vol01_master_truth.md      # 本卷底层真相、完整规则表与跨卷桥接点
+│       ├── vol01_arc_plan.md          # 本卷24章逐章导演轨道表（防AI脱轨核心！）
 │       ├── outlines/                  # 单章细纲（导演分镜级）
 │       │   └── ch001_beat.md
 │       ├── summaries/                 # 滚动硬事实摘要（每章<=180字）
