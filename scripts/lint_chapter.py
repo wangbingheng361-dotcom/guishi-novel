@@ -32,6 +32,18 @@ ENDING_CLICHE_PATTERNS: list[tuple[str, str]] = [
     (r"人性的(深渊|复杂|贪婪)|历史的(洪流|车轮)", "结尾强行拔高说教"),
 ]
 
+# 生硬破折号“教科书插注”黑名单（铁律 7：必须用逗号/短句自然融入语流）
+DASH_GLOSS_PATTERNS: list[tuple[str, str]] = [
+    (r"——\s*(也就是|就是|一种|说白了|即|指|也就是指)", "生硬破折号教科书式插注（请改为逗号或短句自然融入）"),
+    (r"——\s*(明代|古代|宫廷|大明).{0,10}(常穿|常用|特有|所指)", "生硬破折号名词解释（请改为自然从句/短句）"),
+]
+
+# 出戏“游戏攻略本/系统规则”违禁词黑名单（铁律 3：严禁活史剧场降维成密室游戏）
+GAMEY_PATTERNS: list[tuple[str, str]] = [
+    (r"系统规则|副本任务|通关条件|通关攻略|系统提示|任务面板|属性面板", "出戏网游/系统攻略术语（违反活史剧场铁律）"),
+    (r"(?<![a-zA-Z])(NPC|BOSS|Bug)(?![a-zA-Z])", "正文出现英文游戏黑话（请改为真实语境中文表达）"),
+]
+
 
 def count_cjk(text: str) -> int:
     return sum(1 for ch in text if "\u4e00" <= ch <= "\u9fff")
@@ -121,6 +133,42 @@ def lint_file(path: Path) -> int:
         issues += len(tail_hits)
     else:
         print("[PASS] 章节末尾无烂俗升华/说教套话。")
+
+    # 6. 破折号生硬插注与破折号过载扫描（铁律 7）
+    dash_gloss_hits = []
+    total_dashes = 0
+    for ln_no, p in paragraphs:
+        total_dashes += len(re.findall(r"——", p))
+        for pat, desc in DASH_GLOSS_PATTERNS:
+            for m in re.finditer(pat, p):
+                dash_gloss_hits.append((ln_no, desc, m.group(0)))
+
+    if dash_gloss_hits:
+        print(f"\n[FAIL] 命中 {len(dash_gloss_hits)} 处生硬破折号插注（铁律 7 违规）：")
+        for ln_no, desc, snippet in dash_gloss_hits:
+            print(f"  - 第 {ln_no} 行 | {desc} | 命中：「{snippet}」")
+        issues += len(dash_gloss_hits)
+    else:
+        print("[PASS] 破折号生硬插注扫描 0 命中。")
+
+    if total_dashes > 8:
+        print(f"[WARN] 全章破折号偏多（共 {total_dashes} 处，建议 <= 8 处），请排查是否有过度停顿或碎片化解释。")
+        issues += 1
+
+    # 7. 出戏游戏攻略词扫描（铁律 3）
+    gamey_hits = []
+    for ln_no, p in paragraphs:
+        for pat, desc in GAMEY_PATTERNS:
+            for m in re.finditer(pat, p):
+                gamey_hits.append((ln_no, desc, m.group(0)))
+
+    if gamey_hits:
+        print(f"\n[FAIL] 命中 {len(gamey_hits)} 处出戏游戏攻略术语（铁律 3 违规）：")
+        for ln_no, desc, snippet in gamey_hits:
+            print(f"  - 第 {ln_no} 行 | {desc} | 命中：「{snippet}」")
+        issues += len(gamey_hits)
+    else:
+        print("[PASS] 活史沉浸感检查通过（无出戏游戏攻略术语）。")
 
     print("==================================================================")
     if issues == 0:

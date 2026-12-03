@@ -10,9 +10,10 @@
 guishi-novel/
 ├── README.md                          # 本手册（总控SOP）
 ├── 01_bible/                          # 【不可变/低频变更层】全书底盘与总轨道
+│   ├── quality_constitution.md        # 大精品防幻觉与逻辑工程宪章（9大复盘 + 8条一票否决铁律）
 │   ├── series_master_plan.md          # 全书总控蓝图（核心真相/世界观0-100%披露/6卷规划/大结局）
 │   ├── novel_bible.md                 # 全书核心设定圣经与受众铁律
-│   ├── world_rules.md                 # 世界观铁律与规则三重本质（精简注入版）
+│   ├── world_rules.md                 # 世界观铁律（活史剧场 × 伪史错位）
 │   ├── relics_registry.md             # 【典故遗物】全书登记册（效果/代价/归属）
 │   └── foreshadowing_ledger.md        # 全书伏笔账本（编号/埋点/预期回收/状态）
 ├── 02_characters/                     # 【人物与动态状态层】防吃书核心
